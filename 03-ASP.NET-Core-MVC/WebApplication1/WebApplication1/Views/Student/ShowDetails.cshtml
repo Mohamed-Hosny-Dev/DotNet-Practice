@@ -1,0 +1,53 @@
+﻿@model Student
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg mx-auto" style="max-width: 500px; border-radius: 15px;">
+        <div class="card-body text-center p-4">
+
+            <!-- 1. عرض صورة المحاضر -->
+            @if (!string.IsNullOrEmpty(Model.ImageURL))
+            {
+                <img src="~/images/@Model.ImageURL" class="rounded-circle mb-3 border border-3 border-primary" width="130" height="130" style="object-fit: cover;" alt="@Model.Name" />
+            }
+            else
+            {
+                <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 120px; height: 120px; font-size: 2.5rem;">
+                    @Model.Name?.FirstOrDefault()
+                </div>
+            }
+
+            <h2 class="card-title text-primary fw-bold mb-3">@Model.Name</h2>
+            <hr />
+
+            <!-- 2. عرض البيانات بشكل منظم -->
+            <ul class="list-group list-group-flush text-start mb-4">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <strong>ID:</strong> <span>@Model.Id</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <strong>Age:</strong> <span>@Model.Age</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <strong>Address:</strong> <span>@Model.Address</span>
+                </li>
+                <!-- عرض أسماء بدل الـ IDs لأننا عملنا Include في الكنترولر -->
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <strong>Department:</strong> <span class="badge bg-info text-dark">@(Model.Department?.Name ?? "N/A")</span>
+                </li>
+
+            </ul>
+
+            <!-- 3. تصحيح أزرار التحكم -->
+            <div class="d-flex justify-content-between">
+                <a asp-controller="Student" asp-action="ShowAll" class="btn btn-secondary">
+                    Back to List
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</div>

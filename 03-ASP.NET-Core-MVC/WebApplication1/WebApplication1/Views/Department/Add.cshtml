@@ -1,0 +1,18 @@
+﻿@model Department
+<h1>Add</h1>
+<!--
+    Get >> Handle
+    Post >> Handle
+-->
+<form method="post" action="/Department/SaveAdd">
+    <div>
+        <label>Name</label>
+        <input name="Name" id="Name" value="@Model?.Name" type="text" class="form form-control"/>
+    </div>
+    <div>
+        <label>MangerName</label>
+        <input name="MangerName" id="ManagerName" value="@Model?.Manager" type="text" class="form form-control" />
+    </div>
+    <input type="submit" value="Create" class="btn btn-primary"/>
+</form>
+<a href="/Department/Index">Back To List</a>

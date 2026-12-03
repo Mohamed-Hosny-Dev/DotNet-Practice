@@ -1,0 +1,17 @@
+﻿@model Employee
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+<h2 style="color:@ViewBag.Color">@Model.Name</h2>
+<h1>@ViewData["Msg"]</h1>
+<h2>@(int.Parse(ViewData["Tmp"].ToString())-10)</h2>
+<h2>@(ViewBag.Tmp - 10)</h2>
+
+<select class="form form-control">
+    @foreach (var item in ViewBag.brc)
+    {
+            <option>@item</option>
+}
+</select>

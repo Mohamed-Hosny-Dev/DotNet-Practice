@@ -1,0 +1,35 @@
+﻿@model EmpWithDeptListViewModel
+
+<div>
+    @* <lable>Name</lable>
+    <input type="text" value="@Model.Name" id="Name" name="Name" class="form-check form-control"/> *@
+    @* @Html.TextBox("Name"); *@
+    @* @Html.LabelFor(e => e.Name); *@
+    @* @Html.EditorFor(e => e.Name, new { htmlAttributes = new { @class = "form-check form-control" } }) *@
+    @* @Html.TextBoxFor(e => e.Name, new { @class = "form-check form-control" }) *@
+    <label asp-for="Name"></label>
+    <input class="form-check form-control" asp-for="Name"/>
+</div>
+<div>
+    <label asp-for="salary"></label>
+    <input class="form-check form-control" asp-for="salary" />
+</div>
+<div>
+    <label asp-for="JobTitle"></label>
+    <input class="form-check form-control" asp-for="JobTitle" />
+</div>
+<div>
+    <label asp-for="ImageURL"></label>
+    <input class="form-check form-control" asp-for="ImageURL" />
+</div>
+<div>
+    <label asp-for="Address"></label>
+    <input class="form-check form-control" asp-for="Address" />
+</div>
+<div class="mb-3">
+    <label asp-for="DeptId" class="form-label">Department</label>
+    <select asp-for="DeptId" class="form-select"
+            asp-items="@(new SelectList(Model.DeptList, "Id", "Name"))">
+        <option value="">-- Select Department --</option>
+    </select>
+</div>

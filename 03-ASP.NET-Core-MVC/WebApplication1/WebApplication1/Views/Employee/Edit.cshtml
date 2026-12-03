@@ -1,0 +1,21 @@
+﻿
+@model EmpWithDeptListViewModel
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+<form method="post" asp-action="SaveEdit" asp-controller="Employee" asp-route-id="@Model.Id">
+    @* action="/Employee/SaveEdit/@Model.Id" *@
+    @* <input type="hidden" name="id" value="@Model.Id" /> *@
+
+        <partial name="_Emp" />
+
+    <input type="submit" value="Save" class="btn btn-success" />
+</form>
+@* <a href="/Employee/Index">Back To List</a> *@
+@Html.ActionLink("Back", "Index", "Employee")
+<hr />
+@* <a href="/Employee/Details/@Model.Id">Details</a> *@
+@* @Html.ActionLink("Details", "Details", "Employee", new { id=Model.Id}) *@
+<a asp-action="Details" asp-controller="Employee" asp-route-id="@Model.Id">Details</a>

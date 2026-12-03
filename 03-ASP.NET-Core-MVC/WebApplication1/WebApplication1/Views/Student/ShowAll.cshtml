@@ -1,0 +1,62 @@
+﻿@model List<Student>
+@{
+    ViewData["Title"] = "All Students";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>All Students</h1>
+    <a asp-controller="Student" asp-action="Add" class="btn btn-success">
+        + Add New Student
+    </a>
+</div>
+
+<table class="table table-bordered table-hover text-center align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Id</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(student.ImageURL))
+                    {
+                        <img src="~/images/@student.ImageURL" width="50" height="50" class="rounded-circle" style="object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No Image</span>
+                    }
+                </td>
+                <td>@student.Name</td>
+                <td>@student.Age</td>
+                <td>@student.Address</td>
+                <td>
+                    <!-- زرار التفاصيل -->
+                    <a asp-controller="Student"
+                       asp-action="ShowDetails"
+                       asp-route-id="@student.Id"
+                       class="btn btn-primary btn-sm me-1">
+                        Details
+                    </a>
+                    <a asp-controller="Student"
+                       asp-action="Delete"
+                       asp-route-id="@student.Id"
+                       onclick="return confirm('هل أنت تأكد من حذف المحاضر: @student.Name ؟');"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+
+        }
+    </tbody>
+</table>

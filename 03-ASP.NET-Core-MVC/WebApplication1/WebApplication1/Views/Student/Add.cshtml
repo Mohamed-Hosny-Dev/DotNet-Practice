@@ -1,0 +1,55 @@
+﻿@model StudentWithDeptListViewModel
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<h1 class="mb-4">Add New Student</h1>
+
+<form method="post" asp-action="SaveAdd" asp-controller="Student" enctype="multipart/form-data">
+    <!-- ملخص الأخطاء في حال وجود مشكلة في الـ Validation -->
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Age" class="form-label">Age</label>
+        <input asp-for="Age" type="number" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+
+    <!-- Image Upload Input -->
+    <div class="mb-3">
+        <label class="form-label">Upload Image</label>
+        <input type="file" name="clientFile" class="form-control" accept="image/*" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label">Address</label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+
+    <!-- Department -->
+    <div class="mb-3">
+        <label asp-for="Department_Id" class="form-label">Department</label>
+        <select asp-for="Department_Id" class="form-select"
+                asp-items="@(new SelectList(Model?.Departments, "Id", "Name"))">
+            <option value="0">-- Select Department --</option>
+        </select>
+        <span asp-validation-for="Department_Id" class="text-danger"></span>
+    </div>
+
+    <div class="mt-4">
+        <input type="submit" value="Create" class="btn btn-primary me-2" />
+        <a asp-action="ShowAll" class="btn btn-secondary">Back To List</a>
+    </div>
+</form>
+
+<!-- تفعيل الـ Validation من جانب العميل دون إعادة تحميل الصفحة -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
